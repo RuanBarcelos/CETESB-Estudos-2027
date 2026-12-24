@@ -23,3 +23,4 @@ $('signup').onclick=()=>auth('signup');$('login').onclick=()=>auth('login');$('l
 async function pull(){let r=await sb.from('study_progress').select('state').eq('user_id',user.id).maybeSingle();if(r.error)return $('authmsg').textContent='Crie a tabela conforme o arquivo supabase-schema.sql: '+r.error.message;if(r.data?.state){state={...state,...r.data.state};localStorage.setItem(KEY,JSON.stringify(state));render()}else sync()}
 let timer;async function sync(){clearTimeout(timer);timer=setTimeout(async()=>{let r=await sb.from('study_progress').upsert({user_id:user.id,state,updated_at:new Date().toISOString()},{onConflict:'user_id'});$('sync').textContent=r.error?'Falha ao sincronizar':'Sincronizado'},600)}
 render();connect();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+//backuyp antes de importar cronograma completo
